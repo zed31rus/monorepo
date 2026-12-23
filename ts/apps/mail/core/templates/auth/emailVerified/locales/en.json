@@ -1,0 +1,11 @@
+{
+  "emailVerified": {
+    "subject": "Email verified",
+    "preview": "Your email address is verified",
+    "greeting": "Email verified, {{name}}!",
+    "intro": "Your email address has been verified. All account features are now available to you.",
+    "button": "Go to profile",
+    "notYou": "Wasn't you? Contact support as soon as possible.",
+    "copyright": "© {{year}} {{mainDomain}}"
+  }
+}

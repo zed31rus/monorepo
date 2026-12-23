@@ -1,5 +1,16 @@
-import type { ReactNode } from 'react';
+import {injectable} from "tsyringe";
+import type MailManager from "../manager/mail.js";
+import type RenderManager from "../manager/render.js";
+import { default as globalOptions } from '@options/global';
 
-export default class MailService {
-	async sendMailTo(from: string, to: string, mail: ReactNode, { ...args }) {}
+@injectable()
+export default class mailService {
+
+	constructor(private readonly mailManager: MailManager, private readonly RenderManager: RenderManager, private readonly globalOption: globalOptions) {
+	}
+	public async sendMail(to: string, service: string, template: string) {
+
+		const serviceMail = service + "@" + this.globalOption.mainDomain
+
+	}
 }

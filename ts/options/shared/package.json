@@ -1,0 +1,8 @@
+{
+  "name": "@options/shared",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}

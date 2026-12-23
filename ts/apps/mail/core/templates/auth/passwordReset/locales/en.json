@@ -1,0 +1,16 @@
+﻿{
+  "passwordReset": {
+    "subject": "Password reset",
+    "preview": "Password reset: code {{code}}",
+    "greeting": "Hello, {{name}}!",
+    "intro_one": "We received a request to reset your password. Choose whichever method is more convenient. The code and link are valid for {{count}} minute.",
+    "intro_other": "We received a request to reset your password. Choose whichever method is more convenient. The code and link are valid for {{count}} minutes.",
+    "optionCode": "Option 1 — enter the code",
+    "or": "or",
+    "optionLink": "Option 2 — follow the link",
+    "button": "Change password",
+    "buttonFallback": "If the button doesn't work, copy the link into your browser:",
+    "notYou": "Wasn't you? Ignore this email — your password will remain unchanged.",
+    "copyright": "© {{year}} {{mainDomain}}"
+  }
+}

@@ -9,6 +9,8 @@
     <PackageReference Include="Microsoft.Kiota.Serialization.Multipart" />
     <PackageReference Include="Microsoft.Kiota.Serialization.Text" />
     <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="WolverineFx" />
+    <PackageReference Include="WolverineFx.RabbitMQ" />
     <ProjectReference Include="$(RepoRoot)Options\Infra\Infra.csproj" />
   </ItemGroup>
   <ItemGroup>

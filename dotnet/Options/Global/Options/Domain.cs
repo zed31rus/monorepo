@@ -7,5 +7,5 @@ public interface IDomainOption
 
 public class DomainOption: IDomainOption
 {
-    public required string MainDomain { get; set; }
+    public required string MainDomain { get; init; }
 }

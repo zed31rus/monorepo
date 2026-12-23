@@ -150,7 +150,8 @@ monorepo
 │  │  │  │     └─ Use.cs
 │  │  │  ├─ Infra.csproj
 │  │  │  ├─ Options
-│  │  │  │  └─ Discord.cs
+│  │  │  │  ├─ Discord.cs
+│  │  │  │  └─ RabbitMq.cs
 │  │  │  └─ packages.lock.json
 │  │  └─ Shared
 │  │     ├─ Attributes
@@ -176,8 +177,8 @@ monorepo
 │  │  │     ├─ Exceptions
 │  │  │     │  └─ Db.cs
 │  │  │     ├─ Migrations
-│  │  │     │  ├─ 20260921100226_Initial.cs
-│  │  │     │  ├─ 20260921100226_Initial.Designer.cs
+│  │  │     │  ├─ 20261101071750_Initial.cs
+│  │  │     │  ├─ 20261101071750_Initial.Designer.cs
 │  │  │     │  └─ AuthDbContextModelSnapshot.cs
 │  │  │     ├─ Models
 │  │  │     │  ├─ OauthAccount.cs
@@ -188,6 +189,110 @@ monorepo
 │  │  │     └─ ServiceExtensions.cs
 │  │  ├─ Infra
 │  │  │  ├─ Clients
+│  │  │  │  └─ Generated
+│  │  │  │     ├─ kiota-lock.json
+│  │  │  │     └─ Zed31rus
+│  │  │  │        └─ Infra
+│  │  │  │           └─ Clients
+│  │  │  │              └─ Auth
+│  │  │  │                 ├─ Auth
+│  │  │  │                 │  ├─ AuthRequestBuilder.cs
+│  │  │  │                 │  ├─ Login
+│  │  │  │                 │  │  ├─ AuthLoginResponse429Error.cs
+│  │  │  │                 │  │  ├─ AuthLoginResponse500Error.cs
+│  │  │  │                 │  │  └─ LoginRequestBuilder.cs
+│  │  │  │                 │  ├─ Logout
+│  │  │  │                 │  │  ├─ Logout429Error.cs
+│  │  │  │                 │  │  ├─ Logout500Error.cs
+│  │  │  │                 │  │  └─ LogoutRequestBuilder.cs
+│  │  │  │                 │  ├─ Refresh
+│  │  │  │                 │  │  ├─ AuthRefreshResponse429Error.cs
+│  │  │  │                 │  │  ├─ AuthRefreshResponse500Error.cs
+│  │  │  │                 │  │  └─ RefreshRequestBuilder.cs
+│  │  │  │                 │  └─ Register
+│  │  │  │                 │     ├─ AuthRegisterResponse429Error.cs
+│  │  │  │                 │     ├─ AuthRegisterResponse500Error.cs
+│  │  │  │                 │     └─ RegisterRequestBuilder.cs
+│  │  │  │                 ├─ AuthHttpClient.cs
+│  │  │  │                 ├─ Me
+│  │  │  │                 │  ├─ Get
+│  │  │  │                 │  │  ├─ GetRequestBuilder.cs
+│  │  │  │                 │  │  ├─ MeGetResponse401Error.cs
+│  │  │  │                 │  │  ├─ MeGetResponse403Error.cs
+│  │  │  │                 │  │  ├─ MeGetResponse429Error.cs
+│  │  │  │                 │  │  └─ MeGetResponse500Error.cs
+│  │  │  │                 │  ├─ MeRequestBuilder.cs
+│  │  │  │                 │  └─ Update
+│  │  │  │                 │     ├─ Find
+│  │  │  │                 │     │  ├─ Email
+│  │  │  │                 │     │  │  ├─ EmailRequestBuilder.cs
+│  │  │  │                 │     │  │  ├─ MeUpdateEmailFindResponse401Error.cs
+│  │  │  │                 │     │  │  ├─ MeUpdateEmailFindResponse403Error.cs
+│  │  │  │                 │     │  │  ├─ MeUpdateEmailFindResponse429Error.cs
+│  │  │  │                 │     │  │  └─ MeUpdateEmailFindResponse500Error.cs
+│  │  │  │                 │     │  ├─ FindRequestBuilder.cs
+│  │  │  │                 │     │  └─ Login
+│  │  │  │                 │     │     ├─ LoginRequestBuilder.cs
+│  │  │  │                 │     │     ├─ MeUpdateLoginFindResponse401Error.cs
+│  │  │  │                 │     │     ├─ MeUpdateLoginFindResponse403Error.cs
+│  │  │  │                 │     │     ├─ MeUpdateLoginFindResponse429Error.cs
+│  │  │  │                 │     │     └─ MeUpdateLoginFindResponse500Error.cs
+│  │  │  │                 │     ├─ Nickname
+│  │  │  │                 │     │  ├─ MeUpdateNicknameResponse401Error.cs
+│  │  │  │                 │     │  ├─ MeUpdateNicknameResponse403Error.cs
+│  │  │  │                 │     │  ├─ MeUpdateNicknameResponse429Error.cs
+│  │  │  │                 │     │  ├─ MeUpdateNicknameResponse500Error.cs
+│  │  │  │                 │     │  └─ NicknameRequestBuilder.cs
+│  │  │  │                 │     └─ UpdateRequestBuilder.cs
+│  │  │  │                 ├─ Models
+│  │  │  │                 │  ├─ AuthLoginRequest.cs
+│  │  │  │                 │  ├─ AuthLoginResponse.cs
+│  │  │  │                 │  ├─ AuthRefreshResponse.cs
+│  │  │  │                 │  ├─ AuthRegisterRequest.cs
+│  │  │  │                 │  ├─ AuthRegisterResponse.cs
+│  │  │  │                 │  ├─ MeGetResponse.cs
+│  │  │  │                 │  ├─ MeResponse.cs
+│  │  │  │                 │  ├─ MeUpdateEmailFindRequest.cs
+│  │  │  │                 │  ├─ MeUpdateEmailFindResponse.cs
+│  │  │  │                 │  ├─ MeUpdateLoginFindRequest.cs
+│  │  │  │                 │  ├─ MeUpdateLoginFindResponse.cs
+│  │  │  │                 │  ├─ MeUpdateNicknameRequest.cs
+│  │  │  │                 │  ├─ MeUpdateNicknameResponse.cs
+│  │  │  │                 │  ├─ PersonalUser.cs
+│  │  │  │                 │  ├─ ProblemDetails.cs
+│  │  │  │                 │  ├─ PublicUser.cs
+│  │  │  │                 │  ├─ UsersGetByEmailResponse.cs
+│  │  │  │                 │  ├─ UsersGetByLoginResponse.cs
+│  │  │  │                 │  ├─ UsersGetByNickNameResponse.cs
+│  │  │  │                 │  └─ UsersGetByUuidResponse.cs
+│  │  │  │                 └─ Users
+│  │  │  │                    ├─ Get
+│  │  │  │                    │  ├─ Email
+│  │  │  │                    │  │  ├─ EmailRequestBuilder.cs
+│  │  │  │                    │  │  ├─ UsersGetByEmailResponse401Error.cs
+│  │  │  │                    │  │  ├─ UsersGetByEmailResponse403Error.cs
+│  │  │  │                    │  │  ├─ UsersGetByEmailResponse429Error.cs
+│  │  │  │                    │  │  └─ UsersGetByEmailResponse500Error.cs
+│  │  │  │                    │  ├─ GetRequestBuilder.cs
+│  │  │  │                    │  ├─ Login
+│  │  │  │                    │  │  ├─ LoginRequestBuilder.cs
+│  │  │  │                    │  │  ├─ UsersGetByLoginResponse401Error.cs
+│  │  │  │                    │  │  ├─ UsersGetByLoginResponse403Error.cs
+│  │  │  │                    │  │  ├─ UsersGetByLoginResponse429Error.cs
+│  │  │  │                    │  │  └─ UsersGetByLoginResponse500Error.cs
+│  │  │  │                    │  ├─ Nickname
+│  │  │  │                    │  │  ├─ NicknameRequestBuilder.cs
+│  │  │  │                    │  │  ├─ UsersGetByNickNameResponse401Error.cs
+│  │  │  │                    │  │  ├─ UsersGetByNickNameResponse403Error.cs
+│  │  │  │                    │  │  ├─ UsersGetByNickNameResponse429Error.cs
+│  │  │  │                    │  │  └─ UsersGetByNickNameResponse500Error.cs
+│  │  │  │                    │  └─ Uuid
+│  │  │  │                    │     ├─ UsersGetByUuidResponse401Error.cs
+│  │  │  │                    │     ├─ UsersGetByUuidResponse403Error.cs
+│  │  │  │                    │     ├─ UsersGetByUuidResponse429Error.cs
+│  │  │  │                    │     ├─ UsersGetByUuidResponse500Error.cs
+│  │  │  │                    │     └─ UuidRequestBuilder.cs
+│  │  │  │                    └─ UsersRequestBuilder.cs
 │  │  │  ├─ Discord
 │  │  │  │  ├─ Oauth.cs
 │  │  │  │  └─ Users.cs
@@ -197,7 +302,9 @@ monorepo
 │  │  │  │  └─ DI
 │  │  │  │     └─ Use.cs
 │  │  │  ├─ Infra.csproj
-│  │  │  └─ packages.lock.json
+│  │  │  ├─ packages.lock.json
+│  │  │  └─ RabbitMq
+│  │  │     └─ RabbitMq.cs
 │  │  └─ Libs
 │  │     ├─ Encryption
 │  │     │  └─ Aes256Gcm.cs
@@ -230,343 +337,65 @@ monorepo
 ├─ README.md
 └─ ts
    ├─ apps
-   │  ├─ discordBot
-   │  │  ├─ core
-   │  │  │  ├─ base
-   │  │  │  │  ├─ bot.ts
-   │  │  │  │  ├─ deployer.ts
-   │  │  │  │  ├─ emitters
-   │  │  │  │  │  ├─ base.ts
-   │  │  │  │  │  ├─ commands
-   │  │  │  │  │  │  ├─ base.ts
-   │  │  │  │  │  │  └─ slash
-   │  │  │  │  │  │     ├─ base.ts
-   │  │  │  │  │  │     ├─ global.ts
-   │  │  │  │  │  │     ├─ guild.ts
-   │  │  │  │  │  │     └─ subcommand
-   │  │  │  │  │  │        ├─ base.ts
-   │  │  │  │  │  │        └─ guild.ts
-   │  │  │  │  │  └─ event
-   │  │  │  │  │     ├─ base.ts
-   │  │  │  │  │     ├─ discord.ts
-   │  │  │  │  │     └─ internal
-   │  │  │  │  │        └─ rabbitMq.ts
-   │  │  │  │  ├─ instance.ts
-   │  │  │  │  ├─ manager
-   │  │  │  │  │  ├─ base.ts
-   │  │  │  │  │  ├─ guild.ts
-   │  │  │  │  │  └─ singleton.ts
-   │  │  │  │  ├─ registry.ts
-   │  │  │  │  └─ service.ts
-   │  │  │  ├─ containers
-   │  │  │  │  ├─ deployer.ts
-   │  │  │  │  ├─ emitters
-   │  │  │  │  │  ├─ command
-   │  │  │  │  │  │  ├─ command.ts
-   │  │  │  │  │  │  ├─ subcommand.ts
-   │  │  │  │  │  │  └─ subcommandGroup.ts
-   │  │  │  │  │  └─ event
-   │  │  │  │  │     ├─ discord.ts
-   │  │  │  │  │     └─ internal
-   │  │  │  │  │        └─ rabbitMq.ts
-   │  │  │  │  ├─ index.ts
-   │  │  │  │  ├─ instance.ts
-   │  │  │  │  ├─ manager.ts
-   │  │  │  │  ├─ registry.ts
-   │  │  │  │  └─ service.ts
-   │  │  │  ├─ deployers
-   │  │  │  │  └─ command.ts
-   │  │  │  ├─ emitters
-   │  │  │  │  ├─ commands
-   │  │  │  │  │  ├─ global
-   │  │  │  │  │  │  └─ test.ts
-   │  │  │  │  │  └─ guild
-   │  │  │  │  │     └─ features
-   │  │  │  │  │        ├─ name
-   │  │  │  │  │        │  ├─ main.ts
-   │  │  │  │  │        │  └─ subcommands
-   │  │  │  │  │        │     └─ disable.ts
-   │  │  │  │  │        └─ voice
-   │  │  │  │  │           ├─ main.ts
-   │  │  │  │  │           └─ subcommands
-   │  │  │  │  │              ├─ configure.ts
-   │  │  │  │  │              ├─ disable.ts
-   │  │  │  │  │              └─ enable.ts
-   │  │  │  │  └─ events
-   │  │  │  │     ├─ discord
-   │  │  │  │     │  └─ guild
-   │  │  │  │     │     └─ voice
-   │  │  │  │     │        └─ hub
-   │  │  │  │     │           ├─ onConnect.ts
-   │  │  │  │     │           └─ onDisconnect.ts
-   │  │  │  │     └─ internal
-   │  │  │  │        └─ rabbitMq
-   │  │  │  │           └─ auth
-   │  │  │  │              └─ from
-   │  │  │  │                 └─ oauth
-   │  │  │  │                    └─ registeredNewUser.ts
-   │  │  │  ├─ instances
-   │  │  │  │  └─ eventRouter.ts
-   │  │  │  ├─ managers
-   │  │  │  │  ├─ activity.ts
-   │  │  │  │  └─ guild
-   │  │  │  │     ├─ name.ts
-   │  │  │  │     └─ voice.ts
-   │  │  │  ├─ registry
-   │  │  │  │  ├─ command
-   │  │  │  │  │  ├─ global.ts
-   │  │  │  │  │  └─ guild.ts
-   │  │  │  │  └─ feature.ts
-   │  │  │  └─ services
-   │  │  │     └─ guild.ts
-   │  │  ├─ localisations
-   │  │  │  ├─ en-US.json
-   │  │  │  └─ ru.json
-   │  │  ├─ package.json
-   │  │  ├─ start.ts
-   │  │  ├─ tsconfig.json
-   │  │  └─ types
-   │  │     └─ localisation.d.ts
-   │  ├─ frontend
-   │  │  ├─ app
-   │  │  │  ├─ app.vue
-   │  │  │  ├─ components
-   │  │  │  │  ├─ auth
-   │  │  │  │  │  ├─ login.vue
-   │  │  │  │  │  └─ register.vue
-   │  │  │  │  ├─ defaultLayout
-   │  │  │  │  │  ├─ desktop.vue
-   │  │  │  │  │  └─ mobile.vue
-   │  │  │  │  ├─ iframe
-   │  │  │  │  │  └─ spotify
-   │  │  │  │  │     ├─ desktop.vue
-   │  │  │  │  │     └─ mobile.vue
-   │  │  │  │  ├─ notifications
-   │  │  │  │  │  ├─ area
-   │  │  │  │  │  │  ├─ desktop.vue
-   │  │  │  │  │  │  └─ mobile.vue
-   │  │  │  │  │  ├─ desktop.vue
-   │  │  │  │  │  ├─ instance
-   │  │  │  │  │  │  ├─ desktop.vue
-   │  │  │  │  │  │  └─ mobile.vue
-   │  │  │  │  │  └─ mobile.vue
-   │  │  │  │  └─ sideBar
-   │  │  │  │     ├─ desktop.vue
-   │  │  │  │     ├─ item.vue
-   │  │  │  │     └─ mobile.vue
-   │  │  │  ├─ composables
-   │  │  │  │  ├─ firstTimeHook.ts
-   │  │  │  │  ├─ notifications.ts
-   │  │  │  │  ├─ routes.ts
-   │  │  │  │  └─ typeColors.ts
-   │  │  │  ├─ layouts
-   │  │  │  │  └─ default.vue
-   │  │  │  ├─ main.css
-   │  │  │  ├─ pages
-   │  │  │  │  ├─ auth
-   │  │  │  │  │  ├─ desktop.vue
-   │  │  │  │  │  └─ mobile.vue
-   │  │  │  │  └─ index
-   │  │  │  │     ├─ desktop.vue
-   │  │  │  │     └─ mobile.vue
-   │  │  │  ├─ stores
-   │  │  │  │  ├─ notifications.ts
-   │  │  │  │  ├─ title.ts
-   │  │  │  │  └─ user.ts
-   │  │  │  └─ types
-   │  │  │     ├─ notification.ts
-   │  │  │     ├─ sideBar.ts
-   │  │  │     └─ user.ts
-   │  │  ├─ Dockerfile
-   │  │  ├─ modules
-   │  │  │  └─ pagesDeviceRouter
-   │  │  │     ├─ index.ts
-   │  │  │     ├─ runtime
-   │  │  │     │  └─ deviceRenderer.vue
-   │  │  │     └─ types
-   │  │  │        └─ nuxt.d.ts
-   │  │  ├─ nuxt.config.ts
-   │  │  ├─ package.json
-   │  │  ├─ public
-   │  │  │  ├─ favicon.ico
-   │  │  │  ├─ resources
-   │  │  │  └─ robots.txt
-   │  │  ├─ README.md
-   │  │  └─ tsconfig.json
    │  ├─ mail
-   │  │  ├─ core
-   │  │  │  ├─ manager
-   │  │  │  │  └─ mail.ts
-   │  │  │  └─ services
-   │  │  │     └─ mail.ts
-   │  │  ├─ package.json
-   │  │  └─ tsconfig.json
-   │  ├─ spotify
-   │  │  ├─ core
-   │  │  │  ├─ base
-   │  │  │  │  ├─ core.ts
-   │  │  │  │  ├─ emitter.ts
-   │  │  │  │  ├─ instance.ts
-   │  │  │  │  ├─ manager.ts
-   │  │  │  │  └─ services.ts
-   │  │  │  ├─ containers
-   │  │  │  │  ├─ emitter.ts
-   │  │  │  │  ├─ index.ts
-   │  │  │  │  ├─ instances.ts
-   │  │  │  │  ├─ managers.ts
-   │  │  │  │  └─ services.ts
-   │  │  │  ├─ emitters
-   │  │  │  │  └─ schedullers
-   │  │  │  │     └─ dailyTrack.ts
-   │  │  │  ├─ instances
-   │  │  │  │  └─ spotify.ts
-   │  │  │  ├─ managers
-   │  │  │  │  └─ dailyTrack.ts
-   │  │  │  └─ services
-   │  │  │     └─ playlist.ts
-   │  │  ├─ Dockerfile
-   │  │  ├─ package.json
-   │  │  ├─ start.ts
-   │  │  ├─ tsconfig.json
-   │  │  └─ web
+   │  │  └─ core
    │  │     ├─ base
-   │  │     │  ├─ handler.ts
-   │  │     │  ├─ module.ts
-   │  │     │  ├─ openapi.ts
-   │  │     │  ├─ server.ts
-   │  │     │  ├─ web.ts
-   │  │     │  └─ wrapper.ts
-   │  │     ├─ containers
-   │  │     │  ├─ handler.ts
-   │  │     │  ├─ index.ts
-   │  │     │  ├─ module.ts
-   │  │     │  ├─ openapi.ts
-   │  │     │  ├─ server.ts
-   │  │     │  └─ wrapper.ts
-   │  │     ├─ handlers
-   │  │     │  └─ error.ts
-   │  │     ├─ modules
-   │  │     │  └─ dailyTrack.ts
-   │  │     ├─ openapi
-   │  │     │  └─ external
-   │  │     │     └─ dailyTrack.ts
-   │  │     ├─ servers
-   │  │     │  ├─ external.ts
-   │  │     │  └─ internal.ts
-   │  │     └─ wrappers
-   │  │        ├─ cors.ts
-   │  │        └─ rateLimiter.ts
+   │  │     │  └─ template.ts
+   │  │     ├─ i18n
+   │  │     │  └─ index.ts
+   │  │     ├─ manager
+   │  │     │  ├─ mail.ts
+   │  │     │  └─ render.ts
+   │  │     ├─ package.json
+   │  │     ├─ services
+   │  │     │  └─ mail.ts
+   │  │     ├─ templates
+   │  │     │  └─ auth
+   │  │     │     ├─ emailVerification
+   │  │     │     │  ├─ index.tsx
+   │  │     │     │  └─ locales
+   │  │     │     │     ├─ en.json
+   │  │     │     │     └─ ru.json
+   │  │     │     ├─ emailVerified
+   │  │     │     │  ├─ index.tsx
+   │  │     │     │  └─ locales
+   │  │     │     │     ├─ en.json
+   │  │     │     │     └─ ru.json
+   │  │     │     ├─ passwordChanged
+   │  │     │     │  ├─ index.tsx
+   │  │     │     │  └─ locales
+   │  │     │     │     ├─ en.json
+   │  │     │     │     └─ ru.json
+   │  │     │     ├─ passwordReset
+   │  │     │     │  ├─ index.tsx
+   │  │     │     │  └─ locales
+   │  │     │     │     ├─ en.json
+   │  │     │     │     └─ ru.json
+   │  │     │     └─ welcome
+   │  │     │        ├─ index.tsx
+   │  │     │        └─ locales
+   │  │     │           ├─ en.json
+   │  │     │           └─ ru.json
+   │  │     └─ tsconfig.json
    │  └─ tsconfig.base.json
-   ├─ base
-   │  ├─ index.ts
-   │  ├─ package.json
-   │  ├─ src
-   │  │  └─ base.ts
-   │  └─ tsconfig.json
+   ├─ options
+   │  ├─ global
+   │  │  ├─ index.ts
+   │  │  └─ package.json
+   │  ├─ mail
+   │  │  ├─ index.ts
+   │  │  ├─ package-lock.json
+   │  │  ├─ package.json
+   │  │  └─ tsconfig.json
+   │  ├─ shared
+   │  │  ├─ index.ts
+   │  │  ├─ package-lock.json
+   │  │  ├─ package.json
+   │  │  └─ tsconfig.json
+   │  └─ tsconfig.base.json
+   ├─ package-lock.json
    ├─ package.json
-   ├─ packages
-   │  ├─ db
-   │  │  ├─ discordBot
-   │  │  │  ├─ activityStatus
-   │  │  │  │  ├─ activityStatus.ts
-   │  │  │  │  └─ cases
-   │  │  │  │     ├─ create.ts
-   │  │  │  │     ├─ delete.ts
-   │  │  │  │     └─ get.ts
-   │  │  │  ├─ config.ts
-   │  │  │  ├─ db.ts
-   │  │  │  ├─ features
-   │  │  │  │  ├─ cases
-   │  │  │  │  │  ├─ settings.ts
-   │  │  │  │  │  └─ status.ts
-   │  │  │  │  └─ features.ts
-   │  │  │  ├─ guilds
-   │  │  │  │  ├─ cases
-   │  │  │  │  │  ├─ create.ts
-   │  │  │  │  │  ├─ delete.ts
-   │  │  │  │  │  └─ get.ts
-   │  │  │  │  └─ guilds.ts
-   │  │  │  ├─ package.json
-   │  │  │  ├─ schema.prisma
-   │  │  │  ├─ tsconfig.json
-   │  │  │  └─ types
-   │  │  │     └─ declarations.ts
-   │  │  ├─ spotify
-   │  │  │  ├─ config.ts
-   │  │  │  ├─ dailyTrack
-   │  │  │  │  ├─ cases
-   │  │  │  │  │  ├─ get.ts
-   │  │  │  │  │  └─ upsert.ts
-   │  │  │  │  └─ dailyTrack.ts
-   │  │  │  ├─ db.ts
-   │  │  │  ├─ package.json
-   │  │  │  ├─ schema.prisma
-   │  │  │  └─ tsconfig.json
-   │  │  └─ tsconfig.json
-   │  ├─ infra
-   │  │  ├─ index.ts
-   │  │  ├─ package.json
-   │  │  ├─ src
-   │  │  │  ├─ base.ts
-   │  │  │  ├─ container.ts
-   │  │  │  └─ spotify
-   │  │  │     └─ oauth.ts
-   │  │  └─ tsconfig.json
-   │  ├─ libs
-   │  │  ├─ index.ts
-   │  │  ├─ package.json
-   │  │  ├─ src
-   │  │  │  ├─ base.ts
-   │  │  │  ├─ container.ts
-   │  │  │  └─ libs
-   │  │  │     ├─ i18n
-   │  │  │     │  └─ i18n.ts
-   │  │  │     └─ mail
-   │  │  │        └─ mail.ts
-   │  │  └─ tsconfig.json
-   │  └─ tsconfig.base.json
-   ├─ pnpm-lock.yaml
-   ├─ pnpm-workspace.yaml
-   ├─ shared
-   │  ├─ config
-   │  │  ├─ index.ts
-   │  │  ├─ package.json
-   │  │  ├─ src
-   │  │  │  ├─ base.ts
-   │  │  │  ├─ configs
-   │  │  │  │  ├─ env.ts
-   │  │  │  │  └─ path.ts
-   │  │  │  └─ container.ts
-   │  │  └─ tsconfig.json
-   │  ├─ errors
-   │  │  ├─ index.ts
-   │  │  ├─ package.json
-   │  │  ├─ src
-   │  │  │  ├─ base.ts
-   │  │  │  ├─ container.ts
-   │  │  │  └─ errors
-   │  │  │     ├─ api.ts
-   │  │  │     ├─ config.ts
-   │  │  │     ├─ internal.ts
-   │  │  │     └─ prisma.ts
-   │  │  └─ tsconfig.json
-   │  ├─ logger
-   │  │  ├─ index.ts
-   │  │  ├─ package.json
-   │  │  ├─ src
-   │  │  │  ├─ base.ts
-   │  │  │  └─ logger.ts
-   │  │  └─ tsconfig.json
-   │  └─ tsconfig.base.json
    ├─ tsconfig.base.json
-   ├─ tsconfig.json
-   └─ types
-      ├─ index.ts
-      ├─ package.json
-      ├─ src
-      │  ├─ discordBot
-      │  │  └─ features.ts
-      │  └─ oauth.ts
-      └─ tsconfig.json
+   └─ tsconfig.json
 
 ```

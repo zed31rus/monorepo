@@ -1,32 +1,31 @@
-import nodemailer from 'nodemailer';
+import nodemailer, { type SendMailOptions, type Transporter } from 'nodemailer';
+import {injectable} from "tsyringe";
+import { default as smtpOptions } from '@options/mail';
 
+@injectable()
 export default class MailManager {
-	private static instance?: MailManager;
-	private transporter = nodemailer.createTransport({
-		host: 'smtp.example.com',
-		port: 587,
-		secure: false,
-		auth: {
-			user: process.env.SMTP_USER,
-			pass: process.env.SMTP_PASS,
-		},
-	});
 
-	public static Create() {
-		if (this.instance) {
-			return this.instance;
-		}
+	private transporter: Transporter;
 
-		const instance = new MailManager();
-		return instance;
+	constructor(
+		private readonly smtpOption: smtpOptions
+	) {
+		this.transporter = nodemailer.createTransport({
+			host: this.smtpOption.host,
+			port: this.smtpOption.port,
+			secure: this.smtpOption.secure,
+			auth: {
+				user: this.smtpOption.user,
+				pass: this.smtpOption.pass,
+			},
+		})
 	}
 
-	public async SendMessage(from: string, to: string, html: string, text: string) {
-		await this.transporter.sendMail({
-			from,
-			to,
-			html,
-			text,
-		});
+	public async send(message: SendMailOptions) {
+		return await this.transporter.sendMail(message);
+	}
+
+	public close() {
+		this.transporter.close();
 	}
 }

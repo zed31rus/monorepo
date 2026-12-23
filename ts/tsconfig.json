@@ -1,16 +1,3 @@
 {
-	"files": [],
-	"references": [
-		{ "path": "types" },
-		{ "path": "base" },
-		{ "path": "shared/errors" },
-		{ "path": "shared/config" },
-		{ "path": "shared/logger" },
-		{ "path": "packages/libs" },
-		{ "path": "packages/db" },
-		{ "path": "packages/infra" },
-		{ "path": "apps/discordBot" },
-		{ "path": "apps/mail" },
-		{ "path": "apps/spotify" }
-	]
+	"extends": "./tsconfig.base.json"
 }

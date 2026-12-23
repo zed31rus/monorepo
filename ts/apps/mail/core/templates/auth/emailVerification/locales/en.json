@@ -1,0 +1,13 @@
+{
+  "emailVerification": {
+    "subject": "Email verification",
+    "preview": "Confirm your email address",
+    "greeting": "Hello, {{name}}!",
+    "intro_one": "Confirm your email address to finish signing up. The link is valid for {{count}} hour.",
+    "intro_other": "Confirm your email address to finish signing up. The link is valid for {{count}} hours.",
+    "button": "Confirm email",
+    "buttonFallback": "If the button doesn't work, copy the link into your browser:",
+    "notYou": "Wasn't you? Just ignore this email.",
+    "copyright": "© {{year}} {{mainDomain}}"
+  }
+}

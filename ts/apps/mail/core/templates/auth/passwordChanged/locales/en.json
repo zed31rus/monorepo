@@ -1,0 +1,11 @@
+{
+  "passwordChanged": {
+    "subject": "Password changed",
+    "preview": "Your password has been changed",
+    "greeting": "Password changed, {{name}}",
+    "intro": "The password for your account has been changed. You will need to sign in again in all other sessions.",
+    "notYou": "Wasn't you? Reset your password right now and contact support.",
+    "button": "Reset password",
+    "copyright": "© {{year}} {{mainDomain}}"
+  }
+}

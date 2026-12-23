@@ -1,0 +1,11 @@
+{
+  "welcome": {
+    "subject": "Welcome!",
+    "preview": "Thanks for signing up",
+    "greeting": "Hello, {{name}}!",
+    "intro": "Thanks for signing up.",
+    "button": "Go to profile",
+    "notYou": "Wasn't you? Just ignore this email.",
+    "copyright": "© {{year}} {{mainDomain}}"
+  }
+}
