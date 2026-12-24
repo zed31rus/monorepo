@@ -3,7 +3,7 @@ import {Body, Button, Container, Head, Hr, Html, Preview, Section, Tailwind, Tex
 import {BaseTemplate} from "../../../base/template.js";
 import en from "./locales/en.json" with {type: "json"};
 import ru from "./locales/ru.json" with {type: "json"};
-import i18next from "i18next";
+import i18n from "../../../i18n/index.js";
 
 const id = 'welcome';
 
@@ -12,17 +12,12 @@ const resources = {
     en
 } as const;
 
-const locales = Object.keys(resources) as [keyof typeof resources, ...(keyof typeof resources)[]];
+const {translator, locales} = await i18n.createTranslator(resources);
 
-const translator = i18next.createInstance();
-
-await translator.init({
-    resources,
-    fallbackLng: locales[0],
-    interpolation: {
-        escapeValue: false,
-    },
-});
+const subject = (locale: typeof locales[number]) => {
+    const t = translator.getFixedT(locale, id);
+    return t("subject")
+}
 
 const schema = z.object({
     mainDomain: z.string(),
@@ -31,11 +26,6 @@ const schema = z.object({
     author: z.string(),
     locale: z.enum(locales)
 });
-
-const subject = (locale: keyof typeof resources) => {
-    const t = translator.getFixedT(locale, id);
-    return t("subject")
-}
 
 const component = ({
                        mainDomain,
