@@ -54,16 +54,18 @@ internal class AuthService(
     public async Task<PublicUser> Register(string login, string nickname, string password, string email,
         string locale, CancellationToken ct = default)
     {
+        var trimmedLogin = login.Trim();
+        var normalizedLogin = trimmedLogin.ToLowerInvariant();
         var normalizedEmail = email.Trim().ToLowerInvariant();
 
-        if (await db.Users.AnyAsync(user => user.Login == login, ct))
+        if (await db.Users.AnyAsync(user => user.Login.ToLower() == normalizedLogin, ct))
             throw new CoreBusinessExceptions.LoginAlreadyExists();
-
         if (await db.Users.AnyAsync(user => user.Email == normalizedEmail, ct))
             throw new CoreBusinessExceptions.EmailAlreadyExists();
 
+
         var passwordHash = await argon.CreateAsync(password);
-        var rawUser = new User { Login = login, Nickname = nickname, Email = normalizedEmail, Role = unconfirmedRole.Name, PasswordHash = passwordHash, Locale = locale };
+        var rawUser = new User { Login = trimmedLogin, Nickname = nickname, Email = normalizedEmail, Role = unconfirmedRole.Name, PasswordHash = passwordHash, Locale = locale };
         db.Users.Add(rawUser);
         
         await db.SaveChangesAsync(ct);
@@ -75,7 +77,7 @@ internal class AuthService(
     {
 
         var normalizedLogin = login.Trim().ToLowerInvariant();
-        var rawUser = await db.Users.SingleOrDefaultAsync(user => user.Login.Trim().Equals(normalizedLogin, StringComparison.InvariantCultureIgnoreCase), ct);
+        var rawUser = await db.Users.SingleOrDefaultAsync(user => user.Login.ToLower() == normalizedLogin, ct);
 
         var passwordHash = rawUser?.PasswordHash ?? authOptions.DummyPasswordHash;
         var isPasswordCorrect = await argon.CompareAsync(password, passwordHash);

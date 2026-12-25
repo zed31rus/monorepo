@@ -7,6 +7,7 @@ import {template as emailVerified} from "../templates/auth/emailVerified/index.j
 import {template as passwordChanged} from "../templates/auth/passwordChanged/index.js";
 import {template as passwordReset} from "../templates/auth/passwordReset/index.js";
 import {template as welcome} from "../templates/auth/welcome/index.js";
+import {createElement} from "react";
 
 const templates = {
     emailVerification,
@@ -32,7 +33,7 @@ export default class MailService {
     public async sendMail<K extends TemplateId>(to: string, service: string, id: K, props: TemplateProps<K>) {
         const template = templates[id];
 
-        const html = await render(template.component(props));
+        const html = await render(createElement(template.component, props));
         const text = toPlainText(html);
 
         return this.mailManager.send({
